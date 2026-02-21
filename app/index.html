@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InsightPoll MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>InsightPoll MVP</h1>
+      <p>Turn audience responses into demographic intelligence.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1) Create Session</h2>
+        <form id="session-form">
+          <label>Session title <input id="session-title" required /></label>
+          <label>Poll question <input id="poll-question" required /></label>
+          <label>Options (comma-separated)
+            <input id="poll-options" value="System 1,System 2" required />
+          </label>
+
+          <fieldset>
+            <legend>Metadata fields to collect</legend>
+            <label><input type="checkbox" name="meta" value="age_group" checked /> Age group</label>
+            <label><input type="checkbox" name="meta" value="gender" checked /> Gender</label>
+            <label><input type="checkbox" name="meta" value="profession" checked /> Profession</label>
+          </fieldset>
+
+          <button type="submit">Start session</button>
+        </form>
+        <div id="session-info" class="hidden"></div>
+      </section>
+
+      <section class="card hidden" id="audience-section">
+        <h2>2) Audience Join + Respond</h2>
+        <form id="response-form">
+          <label>Display name <input id="display-name" required /></label>
+
+          <label id="age-wrap">Age group
+            <select id="age-group">
+              <option>18-25</option>
+              <option>26-35</option>
+              <option>36-50</option>
+              <option>51+</option>
+            </select>
+          </label>
+
+          <label id="gender-wrap">Gender
+            <select id="gender">
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </label>
+
+          <label id="profession-wrap">Profession
+            <input id="profession" placeholder="e.g. Student" />
+          </label>
+
+          <label>Answer
+            <select id="answer"></select>
+          </label>
+
+          <button type="submit">Submit response</button>
+        </form>
+      </section>
+
+      <section class="card hidden" id="analytics-section">
+        <h2>3) Real-Time Intelligence</h2>
+        <div id="overall"></div>
+        <div id="breakdowns"></div>
+
+        <h3>Automatic Insights</h3>
+        <ul id="insights"></ul>
+      </section>
+
+      <section class="card hidden" id="history-section">
+        <h2>4) Cross-Session Pattern Snapshot</h2>
+        <p id="history-text"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
